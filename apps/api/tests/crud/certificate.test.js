@@ -13,9 +13,9 @@ const OWNER_AUTH = { Authorization: 'Bearer user-token' }
 
 function records(curriculumId) {
 	return [
-		{ curriculum: curriculumId, name: 'item-1', date: '2024-01-01' },
-		{ curriculum: curriculumId, name: 'item-2', date: '2024-01-01' },
-		{ curriculum: curriculumId, name: 'item-3', date: '2024-01-01' }
+		{ curriculum: curriculumId, name: 'item-1', date: '2024-01-01', code: 'code-1', url: 'https://example.com/cert-1' },
+		{ curriculum: curriculumId, name: 'item-2', date: '2024-01-01', code: 'code-2', url: 'https://example.com/cert-2' },
+		{ curriculum: curriculumId, name: 'item-3', date: '2024-01-01', code: 'code-3', url: 'https://example.com/cert-3' }
 	]
 }
 
@@ -93,6 +93,41 @@ test('certificate list — equality filter on name (FR-G8)', async () => {
 		assert.equal(res.status, 200)
 		assert.equal(res.body.content.count, 1)
 		assert.equal(res.body.content.records[0].name, RECORDS[1].name)
+	} finally {
+		await app.stop()
+	}
+})
+
+test('certificate list — equality filter on code (FR-G8)', async () => {
+	const app = await runApp()
+
+	try {
+		const curriculumId = await createOwnCurriculum(app)
+		const RECORDS = records(curriculumId)
+		for (const record of RECORDS) await app.request('POST', `${app.path}/certificate`, record, OWNER_AUTH)
+
+		const res = await app.request('GET', `${app.path}/certificate?query[code]=${RECORDS[1].code}`, undefined, OWNER_AUTH)
+
+		assert.equal(res.status, 200)
+		assert.equal(res.body.content.count, 1)
+		assert.equal(res.body.content.records[0].code, RECORDS[1].code)
+		assert.equal(res.body.content.records[0].url, RECORDS[1].url)
+	} finally {
+		await app.stop()
+	}
+})
+
+test('certificate create — code and url are optional', async () => {
+	const app = await runApp()
+
+	try {
+		const curriculumId = await createOwnCurriculum(app)
+		const res = await app.request('POST', `${app.path}/certificate`, { curriculum: curriculumId, name: 'no-credential', date: '2024-01-01' }, OWNER_AUTH)
+
+		assert.equal(res.status, 200)
+		assert.equal(res.body.content.name, 'no-credential')
+		assert.equal(res.body.content.code, undefined)
+		assert.equal(res.body.content.url, undefined)
 	} finally {
 		await app.stop()
 	}

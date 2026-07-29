@@ -16,6 +16,8 @@ class CertificateContract {
 			curriculum: true,
 			name: true,
 			date: true,
+			code: true,
+			url: true,
 		}
 	}
 }

@@ -49,13 +49,17 @@ class CertificateInterfaces {
 		this.createInterface = this.dataValidatorHandler.validate({
 			curriculum: { type: this.types.objectId },
 			name: { type: this.types.string },
-			date: { type: this.types.date }
+			date: { type: this.types.date },
+			code: { type: this.types.string, optional: true },
+			url: { type: this.types.string, optional: true }
 		})
   
 		this.updateInterface = this.dataValidatorHandler.validate({
 			curriculum: { type: this.types.objectId, optional: true },
 			name: { type: this.types.string, optional: true },
 			date: { type: this.types.date, optional: true },
+			code: { type: this.types.string, optional: true },
+			url: { type: this.types.string, optional: true },
 			createdAt: { type: this.types.datetime, optional: true },
 			updatedAt: { type: this.types.datetime, optional: true }
 		})
@@ -65,6 +69,8 @@ class CertificateInterfaces {
 			curriculum: { type: this.types.objectId, optional: true, transform: true, allowAdvance: true },
 			name: { type: this.types.string, optional: true, transform: true, allowAdvance: true },
 			date: { type: this.types.date, optional: true, transform: true, allowAdvance: true },
+			code: { type: this.types.string, optional: true, transform: true, allowAdvance: true },
+			url: { type: this.types.string, optional: true, transform: true, allowAdvance: true },
 			createdAt: { type: this.types.datetime, optional: true, transform: true },
 			updatedAt: { type: this.types.datetime, optional: true, transform: true }
 		})
@@ -74,6 +80,8 @@ class CertificateInterfaces {
 			curriculum: { type: this.types.objectId, optional: true, isVirtual: true },
 			name: { type: this.types.string, optional: true, isVirtual: true },
 			date: { type: this.types.date, optional: true, isVirtual: true },
+			code: { type: this.types.string, optional: true, isVirtual: true },
+			url: { type: this.types.string, optional: true, isVirtual: true },
 			createdAt: { type: this.types.datetime, optional: true, isVirtual: true },
 			updatedAt: { type: this.types.datetime, optional: true, isVirtual: true }
 		})
