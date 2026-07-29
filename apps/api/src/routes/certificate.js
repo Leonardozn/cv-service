@@ -32,11 +32,13 @@ const CertificateController = require('../controllers/certificate')
  *               curriculum: { type: string, description: "Parent Curriculum ObjectId" }
  *               name: { type: string }
  *               date: { type: string, format: date }
- *           example: { curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10" }
+ *               code: { type: string, description: "Credential/verification code of the certificate (optional)" }
+ *               url: { type: string, description: "Link to verify or view the certificate (optional)" }
+ *           example: { curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10", code: "ABC-123-XYZ", url: "https://www.credly.com/badges/abc-123-xyz" }
  *     responses:
  *       200:
  *         description: Certificate entry created
- *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10" } } } }
+ *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10", code: "ABC-123-XYZ", url: "https://www.credly.com/badges/abc-123-xyz" } } } }
  *       400:
  *         description: |
  *           Validation error (missing/invalid field, including an invalid `curriculum` ObjectId).
@@ -71,9 +73,9 @@ const CertificateController = require('../controllers/certificate')
  *       filter is overridden); an admin sees every entry (FR admin override).
  *         - Equality filter:  `query[field]=value`            (e.g. query[curriculum]=665f...)
  *         - Operator filter:  `query[field][operator]=value`  (e.g. query[name][like]=aws)
- *       Operators by type — curriculum (objectId): eq, ne, in, notIn, or; name (string): eq, ne,
- *       like, notLike, in, notIn, or; date (date): eq, ne, gt, gte, lt, lte, between, notBetween,
- *       in, notIn, or.
+ *       Operators by type — curriculum (objectId): eq, ne, in, notIn, or; name, code, url
+ *       (string): eq, ne, like, notLike, in, notIn, or; date (date): eq, ne, gt, gte, lt, lte,
+ *       between, notBetween, in, notIn, or.
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -112,7 +114,7 @@ const CertificateController = require('../controllers/certificate')
  *               statusCode: 200
  *               content:
  *                 count: 1
- *                 records: [{ id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10" }]
+ *                 records: [{ id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10", code: "ABC-123-XYZ", url: "https://www.credly.com/badges/abc-123-xyz" }]
  *       400:
  *         description: Invalid filter, operator, or value type (e.g. an operator not supported by that field's type)
  *         content:
@@ -151,7 +153,7 @@ const CertificateController = require('../controllers/certificate')
  *     responses:
  *       200:
  *         description: Certificate entry found
- *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10" } } } }
+ *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer", date: "2022-09-10", code: "ABC-123-XYZ", url: "https://www.credly.com/badges/abc-123-xyz" } } } }
  *       401:
  *         description: Missing/malformed Authorization header, or an invalid/expired session
  *         content: { application/json: { example: { success: false, message: "Missing or malformed Authorization header.", statusCode: 401, content: null } } }
@@ -188,10 +190,12 @@ const CertificateController = require('../controllers/certificate')
  *               curriculum: { type: string }
  *               name: { type: string }
  *               date: { type: string, format: date }
+ *               code: { type: string }
+ *               url: { type: string }
  *     responses:
  *       200:
  *         description: Certificate entry replaced
- *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Solutions Architect", date: "2023-05-20" } } } }
+ *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Solutions Architect", date: "2023-05-20", code: "DEF-456-UVW", url: "https://www.credly.com/badges/def-456-uvw" } } } }
  *       400:
  *         description: Validation error
  *         content: { application/json: { example: { success: false, message: "Certificate not found.", statusCode: 400, content: null } } }
@@ -227,11 +231,13 @@ const CertificateController = require('../controllers/certificate')
  *             properties:
  *               name: { type: string }
  *               date: { type: string, format: date }
- *           example: { name: "AWS Certified Developer - Associate" }
+ *               code: { type: string }
+ *               url: { type: string }
+ *           example: { name: "AWS Certified Developer - Associate", code: "ABC-123-XYZ" }
  *     responses:
  *       200:
  *         description: Certificate entry updated
- *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer - Associate", date: "2022-09-10" } } } }
+ *         content: { application/json: { example: { success: true, message: "Success!", statusCode: 200, content: { id: "665f...", curriculum: "665f1c2b8f1b2c0012a3b456", name: "AWS Certified Developer - Associate", date: "2022-09-10", code: "ABC-123-XYZ", url: "https://www.credly.com/badges/abc-123-xyz" } } } }
  *       400:
  *         description: Validation error
  *         content: { application/json: { example: { success: false, message: "Certificate not found.", statusCode: 400, content: null } } }

@@ -1,5 +1,5 @@
 const React = require('react')
-const { Page, View, Text, Image, StyleSheet } = require('@react-pdf/renderer')
+const { Page, View, Text, Image, Link, StyleSheet } = require('@react-pdf/renderer')
 const { DateTime } = require('luxon')
 
 const styles = StyleSheet.create({
@@ -15,7 +15,10 @@ const styles = StyleSheet.create({
 	paragraph: { fontSize: 9, lineHeight: 1.4 },
 	item: { marginBottom: 8 },
 	itemTitle: { fontSize: 10, fontWeight: 700 },
-	itemSubtitle: { fontSize: 9, color: '#4a5568', marginBottom: 2 }
+	itemSubtitle: { fontSize: 9, color: '#4a5568', marginBottom: 2 },
+	// Drawn under the entry's date. Link renders a real clickable annotation in the PDF, so it is
+	// styled like a hyperlink (blue + underlined) to look clickable rather than like plain text.
+	itemLink: { fontSize: 9, color: '#2b6cb0', textDecoration: 'underline' }
 })
 
 // A repository-loaded entry carries startDate/endDate as native Date objects (Mongoose never
@@ -101,7 +104,12 @@ function ClassicTwoColumns({ curriculum = {} }) {
 		certificate.forEach((entry, index) => {
 			mainChildren.push(React.createElement(View, { key: `certificate-${index}`, style: styles.item },
 				React.createElement(Text, { style: styles.itemTitle }, entry.name),
-				React.createElement(Text, { style: styles.itemSubtitle }, entry.date ? String(entry.date).slice(0, 10) : '')
+				// formatDate (not String(...).slice) for the same reason as Experience/Education: a
+				// repository-loaded entry carries `date` as a native Date, whose locale-dependent
+				// toString() would drop the year and could shift the day once sliced.
+				React.createElement(Text, { style: styles.itemSubtitle }, formatDate(entry.date)),
+				// The verification url goes under the date, as a clickable annotation.
+				entry.url ? React.createElement(Link, { style: styles.itemLink, src: entry.url }, entry.url) : null
 			))
 		})
 	}

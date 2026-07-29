@@ -9,7 +9,9 @@ const CertificateService = require('../../../src/services/certificate')
 const SAMPLE = {
 		"curriculum": "64b0c0ffee1234567890abcd",
 		"name": "sample text",
-		"date": "2024-01-01"
+		"date": "2024-01-01",
+		"code": "sample code",
+		"url": "https://example.com/certificate"
 	}
 
 const SEED_ID = '64b0c0ffee1234567890abce'

@@ -27,6 +27,12 @@ class CertificateModel {
 			date: {
 				type: Date,
 				required: true
+			},
+			code: {
+				type: String
+			},
+			url: {
+				type: String
 			}
 		}, {
 			collection: 'certificates',
